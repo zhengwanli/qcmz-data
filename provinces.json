@@ -1,0 +1,219 @@
+{
+  "version": "v2024-11",
+  "year": 2024,
+  "updated": "2026-11-28",
+  "source": "项目组《实验数据与计算底稿》",
+  "note": "仅含评分原始字段；评分由 App 端 scoring.ts 计算",
+  "provinces": [
+    {
+      "province": "青海",
+      "renew": 93.8,
+      "price": 0.3127,
+      "ln_gdp": 8.2816,
+      "ln_elec": 6.9599
+    },
+    {
+      "province": "新疆",
+      "renew": 59.3,
+      "price": 0.25,
+      "ln_gdp": 9.9298,
+      "ln_elec": 8.3506
+    },
+    {
+      "province": "内蒙古",
+      "renew": 53.0,
+      "price": 0.2932,
+      "ln_gdp": 10.1779,
+      "ln_elec": 8.5551
+    },
+    {
+      "province": "河北",
+      "renew": 67.4,
+      "price": 0.3682,
+      "ln_gdp": 10.7691,
+      "ln_elec": 8.5145
+    },
+    {
+      "province": "云南",
+      "renew": 90.6,
+      "price": 0.3358,
+      "ln_gdp": 10.3588,
+      "ln_elec": 7.9332
+    },
+    {
+      "province": "宁夏",
+      "renew": 58.4,
+      "price": 0.2595,
+      "ln_gdp": 8.6131,
+      "ln_elec": 7.2371
+    },
+    {
+      "province": "四川",
+      "renew": 81.6,
+      "price": 0.4012,
+      "ln_gdp": 11.0775,
+      "ln_elec": 8.294
+    },
+    {
+      "province": "甘肃",
+      "renew": 73.3,
+      "price": 0.3078,
+      "ln_gdp": 9.4729,
+      "ln_elec": 7.4653
+    },
+    {
+      "province": "山东",
+      "renew": 46.0,
+      "price": 0.3949,
+      "ln_gdp": 11.4985,
+      "ln_elec": 9.0264
+    },
+    {
+      "province": "浙江",
+      "renew": 46.0,
+      "price": 0.4153,
+      "ln_gdp": 11.409,
+      "ln_elec": 8.8217
+    },
+    {
+      "province": "江苏",
+      "renew": 43.1,
+      "price": 0.391,
+      "ln_gdp": 11.8278,
+      "ln_elec": 9.0463
+    },
+    {
+      "province": "广西",
+      "renew": 60.9,
+      "price": 0.4207,
+      "ln_gdp": 10.2629,
+      "ln_elec": 7.8497
+    },
+    {
+      "province": "山西",
+      "renew": 43.5,
+      "price": 0.332,
+      "ln_gdp": 10.1462,
+      "ln_elec": 7.9969
+    },
+    {
+      "province": "广东",
+      "renew": 35.3,
+      "price": 0.453,
+      "ln_gdp": 11.861,
+      "ln_elec": 9.1183
+    },
+    {
+      "province": "河南",
+      "renew": 49.2,
+      "price": 0.3779,
+      "ln_gdp": 11.0602,
+      "ln_elec": 8.371
+    },
+    {
+      "province": "安徽",
+      "renew": 48.0,
+      "price": 0.3844,
+      "ln_gdp": 10.8322,
+      "ln_elec": 8.1881
+    },
+    {
+      "province": "湖北",
+      "renew": 66.9,
+      "price": 0.4161,
+      "ln_gdp": 11.0023,
+      "ln_elec": 7.9875
+    },
+    {
+      "province": "贵州",
+      "renew": 55.7,
+      "price": 0.3515,
+      "ln_gdp": 10.0287,
+      "ln_elec": 7.5506
+    },
+    {
+      "province": "辽宁",
+      "renew": 42.3,
+      "price": 0.3749,
+      "ln_gdp": 10.3925,
+      "ln_elec": 7.9134
+    },
+    {
+      "province": "陕西",
+      "renew": 46.2,
+      "price": 0.3545,
+      "ln_gdp": 10.4784,
+      "ln_elec": 7.8633
+    },
+    {
+      "province": "江西",
+      "renew": 56.1,
+      "price": 0.4143,
+      "ln_gdp": 10.4401,
+      "ln_elec": 7.6873
+    },
+    {
+      "province": "福建",
+      "renew": 42.1,
+      "price": 0.3932,
+      "ln_gdp": 10.9641,
+      "ln_elec": 8.1111
+    },
+    {
+      "province": "湖南",
+      "renew": 59.9,
+      "price": 0.45,
+      "ln_gdp": 10.8824,
+      "ln_elec": 7.7723
+    },
+    {
+      "province": "黑龙江",
+      "renew": 48.8,
+      "price": 0.374,
+      "ln_gdp": 9.7097,
+      "ln_elec": 7.0971
+    },
+    {
+      "province": "吉林",
+      "renew": 59.7,
+      "price": 0.3731,
+      "ln_gdp": 9.5723,
+      "ln_elec": 6.8566
+    },
+    {
+      "province": "重庆",
+      "renew": 43.9,
+      "price": 0.3964,
+      "ln_gdp": 10.3795,
+      "ln_elec": 7.3856
+    },
+    {
+      "province": "天津",
+      "renew": 33.2,
+      "price": 0.3655,
+      "ln_gdp": 9.7995,
+      "ln_elec": 6.9896
+    },
+    {
+      "province": "海南",
+      "renew": 48.7,
+      "price": 0.4298,
+      "ln_gdp": 8.9791,
+      "ln_elec": 6.2517
+    },
+    {
+      "province": "上海",
+      "renew": 16.9,
+      "price": 0.4155,
+      "ln_gdp": 10.8954,
+      "ln_elec": 7.593
+    },
+    {
+      "province": "北京",
+      "renew": 18.1,
+      "price": 0.3598,
+      "ln_gdp": 10.8166,
+      "ln_elec": 7.2366
+    }
+  ]
+}
