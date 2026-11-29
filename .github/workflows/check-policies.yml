@@ -1,0 +1,70 @@
+name: 校验 policies.json
+
+# 每次 policies.json 被修改并提交，GitHub 自动跑一次格式检查。
+# 通过显示绿勾；不通过显示红叉，点进去能看到第几条、哪个字段有问题。
+
+on:
+  push:
+    paths:
+      - 'policies.json'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查 JSON 格式与必填字段
+        run: |
+          python3 <<'PY'
+          import json, sys
+
+          REQ = ['id', 'title', 'issuer', 'date', 'effectiveDate', 'type',
+                 'category', 'tags', 'summary', 'keyPoints', 'fullText',
+                 'affectedProvinces', 'impact']
+          CATS = {'carbon-green', 'energy-eff', 'industry-dev', 'intl-region'}
+
+          try:
+              data = json.load(open('policies.json', encoding='utf-8'))
+          except json.JSONDecodeError as e:
+              print('【失败】JSON 语法错误：第 %d 行第 %d 列 —— %s' % (e.lineno, e.colno, e.msg))
+              print('最常见原因：某条记录之间少了逗号、多了逗号，或引号没配对。')
+              sys.exit(1)
+
+          rows = data.get('policies')
+          if not isinstance(rows, list) or not rows:
+              print('【失败】policies 必须是非空数组')
+              sys.exit(1)
+
+          err = []
+          ids = set()
+          for i, x in enumerate(rows, 1):
+              if not isinstance(x, dict):
+                  err.append('第 %d 条不是对象' % i)
+                  continue
+              for k in REQ:
+                  if k not in x or x[k] in ('', [], {}, None):
+                      err.append('第 %d 条缺少字段 %s' % (i, k))
+              if x.get('id') in ids:
+                  err.append('第 %d 条 id 重复：%s' % (i, x.get('id')))
+              ids.add(x.get('id'))
+              if x.get('category') not in CATS:
+                  err.append('第 %d 条 category 非法：%s' % (i, x.get('category')))
+              for dk in ('date', 'effectiveDate'):
+                  v = x.get(dk, '')
+                  if not (isinstance(v, str) and len(v) == 10 and v[4] == '-' and v[7] == '-'):
+                      err.append('第 %d 条 %s 不是 YYYY-MM-DD 格式' % (i, dk))
+
+          if err:
+              print('【失败】发现 %d 处问题：' % len(err))
+              for e in err:
+                  print('  · %s' % e)
+              sys.exit(1)
+
+          counts = {}
+          for x in rows:
+              counts[x['category']] = counts.get(x['category'], 0) + 1
+          print('【通过】共 %d 条政策，版本 %s' % (len(rows), data.get('version', '未填')))
+          print('板块分布：%s' % counts)
+          PY
